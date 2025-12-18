@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout & Pengiriman - F1 Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="../../index.html" class="logo">F1<span> Overtake</span></a>
+            <nav class="nav-center"> 
+                <ul>
+                    <li>
+                        <a id="teams-btn" href="#">Tim</a>
+                        <div id="teams-dropdown" class="dropdown">
+                            <ul>
+                                <li><a href="KatalogTeam_Ferrari.html"><img src="../../images/teams/ferrari-emblem-logo-vector-11574121617ycsermualj-removebg-preview.png" alt="Ferrari Logo">Scuderia Ferrari</a></li>
+                                <li><a href="KatalogTeam_Mercedes.html"><img src="../../images/teams/Mercedes-Logo.svg.png" alt="Mercedes Logo">Mercedes-AMG F1 Team</a></li>
+                                <li><a href="KatalogTeam_ReBull.html"><img src="../../images/teams/redbull.png" alt="Red Bull Logo">Red Bull Racing</a></li>
+                                <li><a href="KatalogTeam_Mclaren.html"><img src="../../images/teams/mclaren.png" alt="McLaren Logo">McLaren F1 Team</a></li>
+                                <li><a href="KatalogTeam_Williams.html"><img src="williams.png" alt="Williams Logo">Williams Racing</a></li>
+                                <li><a href="KatalogTeam_AstonMartin.html"><img src="astonmartin.png" alt="Aston Martin Logo">Aston Martin F1 Team</a></li>
+                                <li><a href="KatalogTeam_RacingBull.html"><img src="racingbullsrb.png" alt="Racing Bulls Logo">Racing Bulls RB</a></li>
+                                <li><a href="KatalogTeam_Alpine.html"><img src="Alpinelogo2.png" alt="Alpine Logo">Alpine F1 Team</a></li>
+                                <li><a href="KatalogTeam_Haas.html"><img src="haas.png" alt="Haas Logo">Haas F1 Team</a></li>
+                                <li><a href="KatalogTeam_KickSauber.html"><img src="kicksauber.png" alt="Kick Sauber Logo">Kick Sauber</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a id="driver-btn" href="#">Pembalap</a>
+                        <div id="driver-dropdown" class="dropdown">
+                            <ul>
+                                <a href="KatalogDriver_Leclerc.html"><li><img src="../../images/teams/ferrari-emblem-logo-vector-11574121617ycsermualj-removebg-preview.png" alt="Ferrari Logo">Charles Leclerc</li></a>
+                                <a href="KatalogDriver_Hamilton.html"><li><img src="../../images/teams/ferrari-emblem-logo-vector-11574121617ycsermualj-removebg-preview.png" alt="Ferrari Logo">Lewis Hamilton</li></a>
+                                <a href="KatalogDriver_Max.html"><li><img src="../../images/teams/redbull.png" alt="Red Bull Logo">Max Verstappen</li></a>
+                                <a href="KatalogDriver_Lando.html"><li><img src="../../images/teams/mclaren.png" alt="McLaren Logo">Lando Norris</li></a>
+                                
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <span onclick="openSearchModal()">Cari 🔍</span>
+                <span onclick="openCartModal()">Keranjang 🛒</span>
+    
+                <span>
+                    <a href="#" class="login-icon-link" onclick="openModal(); return false;">
+                        Login
+                        <img src="../../images/icons/login3bg.png" alt="Ikon Akun" class="login-icon">
+                    </a>
+                </span>
+            </div> 
+        </div>
+        </div>
+    </header>
+    <main class="container checkout-section">
+        <h2 class="checkout-title">Detail Pengiriman & Pembayaran</h2>
+
+        <div class="row">
+            <div class="col-lg-8 mb-4">
+                <div class="checkout-form-container">
+                    <h3>Alamat Pengiriman</h3>
+                    <hr style="border-color: var(--border-color);">
+
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="namaLengkap" class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="namaLengkap" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="telepon" class="form-label">Nomor Telepon</label>
+                                <input type="tel" class="form-control" id="telepon" required>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" placeholder="contoh@mail.com" required>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="alamat" class="form-label">Alamat Lengkap (Jl, No Rumah, Blok)</label>
+                                <input type="text" class="form-control" id="alamat" placeholder="Jl. Sudirman No. 10" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="provinsi" class="form-label">Provinsi</label>
+                                <select class="form-select form-control" id="provinsi" required>
+                                    <option value="">Pilih...</option>
+                                    <option>Jawa Barat</option>
+                                    <option>DKI Jakarta</option>
+                                    </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="kota" class="form-label">Kota/Kabupaten</label>
+                                <input type="text" class="form-control" id="kota" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="kodepos" class="form-label">Kode Pos</label>
+                                <input type="text" class="form-control" id="kodepos" required>
+                            </div>
+                        </div>
+
+                        <hr class="my-4" style="border-color: var(--border-color);">
+
+                        <h4 class="mb-3">Metode Pengiriman</h4>
+                        <div class="my-3">
+                            <div class="form-check">
+                                <input id="standard" name="shippingMethod" type="radio" class="form-check-input" checked required>
+                                <label class="form-check-label" for="standard">Reguler (3-5 hari) - Rp 25.000</label>
+                            </div>
+                            <div class="form-check">
+                                <input id="express" name="shippingMethod" type="radio" class="form-check-input" required>
+                                <label class="form-check-label" for="express">Express (1-2 hari) - Rp 50.000</label>
+                            </div>
+                        </div>
+
+                        <hr class="my-4" style="border-color: var(--border-color);">
+
+                        <h4 class="mb-3">Metode Pembayaran</h4>
+                        <div class="my-3">
+                            <div class="form-check">
+                                <input id="transfer" name="paymentMethod" type="radio" class="form-check-input" checked required>
+                                <label class="form-check-label" for="transfer">Transfer Bank</label>
+                            </div>
+                            <div class="form-check">
+                                <input id="virtual" name="paymentMethod" type="radio" class="form-check-input" required>
+                                <label class="form-check-label" for="virtual">Virtual Account</label>
+                            </div>
+                            <div class="form-check">
+                                <input id="ewallet" name="paymentMethod" type="radio" class="form-check-input" required>
+                                <label class="form-check-label" for="ewallet">E-Wallet (Gopay/OVO/Dana)</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-4">
+                <div class="checkout-form-container">
+                    <h3>Ringkasan Pesanan</h3>
+                    <hr style="border-color: var(--border-color);">
+                    <ul class="list-group mb-3">
+                        <li class="list-group-item d-flex justify-content-between lh-sm form-control" style="background-color: var(--primary-bg);">
+                            <div class="text-secondary">
+                                <h6 class="my-0">Polo Ferrari 2025 (x1)</h6>
+                            </div>
+                            <span class="text-primary">Rp 1.450.000</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between lh-sm form-control" style="background-color: var(--primary-bg);">
+                            <div class="text-secondary">
+                                <h6 class="my-0">Topi Max Verstappen (x1)</h6>
+                            </div>
+                            <span class="text-primary">Rp 990.000</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between lh-sm form-control" style="background-color: var(--primary-bg);">
+                            <span class="text-secondary">Subtotal Barang</span>
+                            <span class="text-primary">Rp 2.440.000</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between lh-sm form-control">
+                            <span class="text-secondary">Biaya Pengiriman (Reguler)</span>
+                            <span class="text-primary">Rp 25.000</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between form-control" style="background-color: var(--primary-bg); border-top: 2px solid var(--border-color);">
+                            <span class="text-primary fw-bold fs-5">TOTAL</span>
+                            <strong class="text-danger fs-5">Rp 2.465.000</strong>
+                        </li>
+                    </ul>
+
+                    <button class="w-100 btn btn-checkout btn-lg mt-3" type="submit">Konfirmasi Pesanan</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>Belanja</h4>
+                <ul>
+                    <li><a href="Katalog_team.html">Tim</a></li>
+                    <li><a href="#">Pembalap</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Bantuan</h4>
+                <ul>
+                    <li><a href="StatusPesanan.html">Status Pesanan</a></li>
+                    <li><a href="#">Pengiriman</a></li>
+                    <li><a href="#">Hubungi Kami</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Tentang Kami</h4>
+                <ul>
+                    <li><a href="#">Cerita Kami</a></li>
+                    <li><a href="#">Karir</a></li>
+                    <li><a href="#">Mitra Resmi</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Ikuti Kami</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">X (Twitter)</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 F1 Overtake. Didesain oleh Kelompok 7.</p>
+        </div>
+    </footer>
+    <div id="cart-modal" class="modal">
+        <div class="modal-content cart-content">
+            <span class="close-btn" onclick="closeCartModal()">&times;</span>
+            <h2 class="modal-title">Keranjang Belanja</h2>
+    
+            <div id="cart-items-container">
+                <div class="cart-item">
+                    <img src="Kaus-Polo-Scuderia-Ferrari-2025-Team-Pria.jpg" alt="Polo Ferrari" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <h4>Polo Ferrari 2025</h4>
+                        <p>Jumlah: 1 | Ukuran: L</p>
+                    </div>
+                    <div class="item-price-and-remove">
+                        <span class="item-price">Rp 1.450.000</span>
+                        <button class="remove-item-btn">Hapus</button>
+                    </div>
+                </div>
+                <div class="cart-item">
+                    <img src="topimax.jpg" alt="Topi Max" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <h4>Topi Max Verstappen</h4>
+                        <p>Jumlah: 1 | Warna: Biru</p>
+                    </div>
+                    <div class="item-price-and-remove">
+                        <span class="item-price">Rp 990.000</span>
+                        <button class="remove-item-btn">Hapus</button>
+                    </div>
+                </div>
+                </div>
+    
+            <div class="cart-summary">
+                <span>Total:</span>
+                <span class="item-price">Rp 2.440.000</span>
+            </div>
+    
+            <a href="#" class="btn btn-primary login-submit-btn checkout-btn">Lanjutkan ke Pembayaran</a>
+        </div>
+    </div>
+    
+    <div id="search-modal" class="modal">
+        <div class="modal-content search-content">
+            <span class="close-btn" onclick="closeSearchModal()">&times;</span>
+            <h2 class="modal-title">Cari Produk F1</h2>
+    
+            <form id="search-form" class="search-input-group">
+                <input type="text" id="search-input" placeholder="Cari Tim, Pembalap, atau Produk..." required>
+                <button type="submit" class="search-submit-btn btn-primary">Cari</button>
+            </form>
+    
+            <div id="search-results-container">
+                <div class="search-tip">Masukkan kata kunci untuk memulai pencarian.</div>
+                </div>
+        </div>
+    </div>
+    
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+    
+            <div id="login-content">
+                <h2 class="modal-title">MASUK</h2>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="username">Username/Email</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary login-submit-btn">Masuk</button>
+                </form>
+                <div class="modal-footer text-center">
+                    <p>Belum punya akun? <a href="#" id="switch-to-register-link">Daftar Sekarang</a></p>
+                </div>
+            </div>
+    
+            <div id="register-content" style="display: none;">
+                <h2 class="modal-title">DAFTAR AKUN</h2>
+                <form id="register-form">
+                    <div class="input-group">
+                        <label for="reg-name">Nama Lengkap</label>
+                        <input type="text" id="reg-name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary login-submit-btn">Daftar</button>
+                </form>
+                <div class="modal-footer text-center">
+                    <p>Sudah punya akun? <a href="#" id="switch-to-login-link">Masuk</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="../../js/dropdown_driver.js"></script>
+    <script src="../../js/dropdown_tim.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/login.js"></script>
+    <script src="../../js/search.js"></script>
+</body>
+
+</html>

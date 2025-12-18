@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - F1 Store</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="dashboard_admin.html" class="logo">F1<span>STORE</span> Admin</a>
+            <nav>
+                <ul>
+                    <li><a href="dashboard_admin.html" class="nav-sale">Dashboard</a></li>
+                    <li><a href="admin-produk.html">Produk</a></li>
+                    <li><a href="admin-orders.html">Pesanan</a></li>
+                    <li><a href="admin-user-role.html">Role</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+<main class="container" style="padding-top:60px;">
+
+    <h2 class="section-title">Dashboard Penjualan</h2>
+
+    <!-- METRIK UTAMA -->
+    <section class="metric-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;">
+        <div class="metric-card" style="background-color:var(--secondary-bg);padding:25px;border-radius:12px;text-align:center;">
+            <h3>Total Penjualan</h3>
+            <p style="font-size:2rem;font-weight:800;color:var(--primary-red);">Rp 85.500.000</p>
+        </div>
+        <div class="metric-card" style="background-color:var(--secondary-bg);padding:25px;border-radius:12px;text-align:center;">
+            <h3>Jumlah Pelanggan</h3>
+            <p style="font-size:2rem;font-weight:800;color:var(--primary-red);">1.243</p>
+        </div>
+        <div class="metric-card" style="background-color:var(--secondary-bg);padding:25px;border-radius:12px;text-align:center;">
+            <h3>Produk Terjual</h3>
+            <p style="font-size:2rem;font-weight:800;color:var(--primary-red);">2.157</p>
+        </div>
+        <div class="metric-card" style="background-color:var(--secondary-bg);padding:25px;border-radius:12px;text-align:center;">
+            <h3>Stok Rendah</h3>
+            <p style="font-size:2rem;font-weight:800;color:var(--primary-red);">8 Item</p>
+        </div>
+    </section>
+
+    <!-- PRODUK TERLARIS -->
+    <section style="margin-top:60px;">
+        <h2 class="section-title">Produk Terlaris</h2>
+        <table style="width:100%;border-collapse:collapse;background-color:var(--secondary-bg);border-radius:12px;overflow:hidden;">
+            <thead style="background-color:#1f1f23;">
+                <tr style="text-align:left;">
+                    <th style="padding:15px;">Produk</th>
+                    <th style="padding:15px;">Kategori</th>
+                    <th style="padding:15px;">Terjual</th>
+                    <th style="padding:15px;">Pendapatan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="border-top:1px solid var(--border-color);">
+                    <td style="padding:15px;">Polo Shirt Tim Ferrari 2025</td>
+                    <td style="padding:15px;">Apparel</td>
+                    <td style="padding:15px;">421</td>
+                    <td style="padding:15px;">Rp 610.000.000</td>
+                </tr>
+                <tr style="border-top:1px solid var(--border-color);">
+                    <td style="padding:15px;">Topi Max Verstappen 2025</td>
+                    <td style="padding:15px;">Aksesoris</td>
+                    <td style="padding:15px;">310</td>
+                    <td style="padding:15px;">Rp 306.900.000</td>
+                </tr>
+                <tr style="border-top:1px solid var(--border-color);">
+                    <td style="padding:15px;">Model Diecast Mercedes W15 (1:18)</td>
+                    <td style="padding:15px;">Koleksi</td>
+                    <td style="padding:15px;">195</td>
+                    <td style="padding:15px;">Rp 546.000.000</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- LAPORAN STOK -->
+    <section style="margin-top:60px;">
+        <h2 class="section-title">Laporan Stok</h2>
+        <table style="width:100%;border-collapse:collapse;background-color:var(--secondary-bg);border-radius:12px;overflow:hidden;">
+            <thead style="background-color:#1f1f23;">
+                <tr>
+                    <th style="padding:15px;">Nama Produk</th>
+                    <th style="padding:15px;">Kategori</th>
+                    <th style="padding:15px;">Stok Tersedia</th>
+                    <th style="padding:15px;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="border-top:1px solid var(--border-color);">
+                    <td style="padding:15px;">Kaos Red Bull Racing 2025</td>
+                    <td style="padding:15px;">Apparel</td>
+                    <td style="padding:15px;">42</td>
+                    <td style="padding:15px;color:#4CAF50;">Tersedia</td>
+                </tr>
+                <tr style="border-top:1px solid var(--border-color);">
+                    <td style="padding:15px;">Jaket McLaren Limited Edition</td>
+                    <td style="padding:15px;">Apparel</td>
+                    <td style="padding:15px;">9</td>
+                    <td style="padding:15px;color:#FFC107;">Hampir Habis</td>
+                </tr>
+                <tr style="border-top:1px solid var(--border-color);">
+                    <td style="padding:15px;">Topi Ferrari Klasik</td>
+                    <td style="padding:15px;">Aksesoris</td>
+                    <td style="padding:15px;">0</td>
+                    <td style="padding:15px;color:#FF1801;">Habis</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- GRAFIK PERFORMA -->
+    <section style="margin-top:60px;">
+        <h2 class="section-title">Grafik Performa Penjualan</h2>
+        <canvas id="salesChart" style="max-width:100%;height:400px;"></canvas>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-bottom">
+        <p>&copy; 2025 F1 Grand Store Dashboard. Dibuat oleh Tim Admin.</p>
+    </div>
+</footer>
+
+<script>
+    const ctx = document.getElementById('salesChart');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt'],
+            datasets: [{
+                label: 'Pendapatan Bulanan (Rp)',
+                data: [5000000, 6500000, 7200000, 9000000, 8500000, 9500000, 11000000, 10200000, 11500000, 12500000],
+                borderColor: '#FF1801',
+                backgroundColor: 'rgba(255,24,1,0.2)',
+                borderWidth: 3,
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#FFF'
+                    }
+                }
+            },
+            scales: {
+                x: { ticks: { color: '#FFF' } },
+                y: { ticks: { color: '#FFF' } }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">F1<span> Overtake</span></a>
+        
+            <nav class="nav-center"> 
+                <ul>
+                    <li>
+                        <a id="teams-btn" href="#">Tim</a>
+                        <div id="teams-dropdown" class="dropdown">
+                            <ul>
+                                <li><a href="pages/katalog/KatalogTeam_Ferrari.html"><img src="images/teams/ferrari-emblem-logo-vector-11574121617ycsermualj-removebg-preview.png" alt="Ferrari Logo">Scuderia Ferrari</a></li>
+                                <li><a href="pages/katalog/KatalogTeam_Mercedes.html"><img src="images/teams/Mercedes-Logo.svg.png" alt="Mercedes Logo">Mercedes-AMG F1 Team</a></li>
+                                <li><a href="pages/katalog/KatalogTeam_ReBull.html"><img src="images/teams/redbull.png" alt="Red Bull Logo">Red Bull Racing</a></li>
+                                <li><a href="pages/katalog/KatalogTeam_Mclaren.html"><img src="images/teams/mclaren.png" alt="McLaren Logo">McLaren F1 Team</a></li>
+                                <li><a href="pages/katalog/KatalogTeam_Williams.html"><img src="images/teams/williams.png" alt="Williams Logo">Williams Racing</a></li>
+                                <li><a href="pages/katalog/KatalogTeam_AstonMartin.html"><img src="images/teams/astonmartin.png" alt="Aston Martin Logo">Aston Martin F1 Team</a></li>
+                                <li><a href="pages/katalog/KatalogTeam_RacingBull.html"><img src="images/teams/racingbullsrb.png" alt="Racing Bulls Logo">Racing Bulls RB</a></li>
+                                <li><a href="pages/katalog/KatalogTeam_Alpine.html"><img src="images/teams/Alpinelogo2.png" alt="Alpine Logo">Alpine F1 Team</a></li>
+                                <li><a href="pages/katalog/KatalogTeam_Haas.html"><img src="images/teams/haas.png" alt="Haas Logo">Haas F1 Team</a></li>
+                                <li><a href="pages/katalog/KatalogTeam_KickSauber.html"><img src="images/teams/kicksauber.png" alt="Kick Sauber Logo">Kick Sauber</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a id="driver-btn" href="#">Pembalap</a>
+                        <div id="driver-dropdown" class="dropdown">
+                            <ul>
+                                <a href="pages/katalog/KatalogDriver_Leclerc.html"><li><img src="images/teams/ferrari-emblem-logo-vector-11574121617ycsermualj-removebg-preview.png" alt="Ferrari Logo">Charles Leclerc</li></a>
+                                <a href="pages/katalog/KatalogDriver_Hamilton.html"><li><img src="images/teams/ferrari-emblem-logo-vector-11574121617ycsermualj-removebg-preview.png" alt="Ferrari Logo">Lewis Hamilton</li></a>
+                                <a href="pages/katalog/KatalogDriver_Max.html"><li><img src="images/teams/redbull.png" alt="Red Bull Logo">Max Verstappen</li></a>
+                                <a href="pages/katalog/KatalogDriver_Lando.html"><li><img src="images/teams/mclaren.png" alt="McLaren Logo">Lando Norris</li></a>
+                                
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        
+            <div class="nav-icons">
+                <span onclick="openSearchModal()">Cari 🔍</span>
+                <span onclick="openCartModal()">Keranjang 🛒</span>
+
+                <span>
+                    <a href="#" class="login-icon-link" onclick="openModal(); return false;">
+                        Login
+                        <img src="images/icons/login3bg.png" alt="Ikon Akun" class="login-icon">
+                    </a>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-subtitle">KOLEKSI MUSIM 2025</span>
+            <h1 class="hero-title">AUTHENTIC TEAM GEAR</h1>
+            <p class="hero-description">Rasakan kecepatan. Kenakan kebanggaan.</p>
+            <a href="pages/katalog/Katalog_team.html" class="btn btn-primary">Belanja Sekarang</a>
+        </div>
+        <div class="hero-background-image" style="background-image: url(images/backgrounds/background.jpg);"></div>
+    </section>
+
+    <main class="container">
+        <section class="team-section">
+            <h2 class="section-title">F1 Racing Teams</h2>
+            <div class="team-grid">
+
+                <a href="pages/katalog/KatalogTeam_Ferrari.html">
+                    <div class="team-card" style="--team-color: #DC0000;">
+                        <img src="images/teams/ferrari-emblem-logo-vector-11574121617ycsermualj-removebg-preview.png"
+                            alt="Logo Ferrari">
+                        <h3>Ferrari</h3>
+                    </div>
+                </a>
+
+                <a href="pages/katalog/KatalogTeam_Mercedes.html">
+                    <div class="team-card" style="--team-color: #00D2BE;">
+                        <img src="images/teams/Mercedes-Logo.svg.png" alt="Logo Mercedes">
+                        <h3>Mercedes</h3>
+                    </div>
+                </a>
+
+                <a href="pages/katalog/KatalogTeam_ReBull.html">
+                    <div class="team-card" style="--team-color: #FDD900;">
+                        <img src="images/teams/redbull.png" alt="Logo Red Bull">
+                        <h3>Red Bull Racing</h3>
+                    </div>
+                </a>
+
+                <a href="pages/katalog/KatalogTeam_Mclaren.html">
+                    <div class="team-card" style="--team-color: #FF8700;">
+                        <img src="images/teams/mclaren.png" alt="Logo McLaren">
+                        <h3>McLaren</h3>
+                    </div>
+                </a>
+
+                <a href="pages/katalog/KatalogTeam_Williams.html">
+                    <div class="team-card" style="--team-color:#1868DB;">
+                        <img src="images/teams/williams.png" alt="Williams Racing">
+                        <h3>Williams Racing</h3>
+                    </div>
+                </a>
+
+                <a href="pages/katalog/KatalogTeam_AstonMartin.html">
+                    <div class="team-card" style="--team-color:#002420;">
+                        <img src="images/teams/astonmartin.png" alt="Aston Martin">
+                        <h3>Aston Martin</h3>
+                    </div>
+                </a>
+
+                <a href="pages/katalog/KatalogTeam_RacingBull.html">
+                    <div class="team-card" style="--team-color:#000D8D;">
+                        <img src="images/teams/racingbullsrb.png" alt="Racing Bulls RB">
+                        <h3>Racing Bulls RB</h3>
+                    </div>
+                </a>
+
+                <a href="pages/katalog/KatalogTeam_Alpine.html">
+                    <div class="team-card" style="--team-color:#2673E2;">
+                        <img src="images/teams/alpine.png" alt="Alpine">
+                        <h3>Alpine</h3>
+                    </div>
+                </a>
+
+                <a href="pages/katalog/KatalogTeam_Haas.html">
+                    <div class="team-card" style="--team-color:#E6002B;">
+                        <img src="images/teams/haas.png" alt="Haas">
+                        <h3>Haas</h3>
+                    </div>
+                </a>
+
+                <a href="pages/katalog/KatalogTeam_KickSauber.html">
+                    <div class="team-card" style="--team-color:#A0E52F;">
+                        <img src="images/teams/kicksauber.png" alt="Kick Sauber">
+                        <h3>Kick Sauber</h3>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="product-section">
+            <h2 class="section-title">Produk Terlaris</h2>
+            <div class="product-grid">
+
+                <a href="pages/katalog/KatalogItem_Kaus-Polo-Scuderia-Ferrari-2025-Team-Pria.html">
+                    <div class="product-card">
+                        <img src="images/products/Kaus-Polo-Scuderia-Ferrari-2025-Team-Pria.jpg" alt="Produk F1" class="product-image">
+                        <div class="product-info">
+                            <span class="product-category">Polo Shirt</span>
+                            <h3>Kaus Polo Scuderia Ferrari 2025 Team Pria</h3>
+                            <span class="product-price">Rp 1.450.000</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="pages/katalog/KatalogItem_TopiMax.html">
+                    <div class="product-card">
+                        <img src="images/products/topimax.jpg" alt="Produk F1" class="product-image">
+                        <div class="product-info">
+                            <span class="product-category">Caps</span>
+                            <h3>Topi Max Verstappen 2025</h3>
+                            <span class="product-price">Rp 990.000</span>
+                        </div>
+                    </div>
+                </a> 
+
+                <a href="pages/katalog/KatalogItem_Mercedesw16.html">
+                    <div class="product-card">
+                        <img src="images/products/2025GeorgeRussellW16143ScaleModel.webp" alt="Produk F1" class="product-image">
+                        <div class="product-info">
+                            <span class="product-category">Colletibles</span>
+                            <h3>2025 George Russell W16 1:43 Scale Model</h3>
+                            <span class="product-price">Rp 1.800.000</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="pages/katalog/KatalogItem_Puma2025TeamSoftshellJacket.html">
+                    <div class="product-card">
+                        <img src="images/products/Puma2025TeamSoftshellJacket.jpg" alt="Produk F1" class="product-image">
+                        <div class="product-info">
+                            <span class="product-category">Jackets</span>
+                            <h3>Puma 2025 Team Softshell Jacket</h3>
+                            <span class="product-price">Rp 2.400.000</span>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="product-section">
+            <h2 class="section-title">Driver Populer</h2>
+            <div class="product-grid">
+
+                <a href="pages/katalog/KatalogDriver_Leclerc.html">
+                    <div class="product-card">
+                        <img src="images/drivers/charlesleclerc.jpg" alt="Driver F1" class="product-image">
+                        <div class="product-info">
+                            <span class="product-category">Ferrari</span>
+                            <h1>Charles Leclerc</h1>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="pages/katalog/KatalogDriver_Max.html">
+                    <div class="product-card">
+                        <img src="images/drivers/maxverstappen.jpg" alt="Driver F1" class="product-image">
+                        <div class="product-info">
+                            <span class="product-category">RedBull Racing</span>
+                            <h1>Max Verstappen</h1>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="pages/katalog/KatalogDriver_Lando.html">
+                    <div class="product-card">
+                        <img src="images/drivers/landonorris.jpg" alt="Driver F1" class="product-image">
+                        <div class="product-info">
+                            <span class="product-category">McLaren</span>
+                            <h1>Lando</h1>
+                            <h1>Norris</h1>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="pages/katalog/KatalogDriver_Hamilton.html">
+                    <div class="product-card">
+                        <img src="images/drivers/lewishamilton.jpg" alt="Driver F1" class="product-image">
+                        <div class="product-info">
+                            <span class="product-category">Ferrari</span>
+                            <h1>Lewis</h1>
+                            <h1>Hamilton</h1>
+                        </div>
+                    </div>
+                </a>
+
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>Belanja</h4>
+                <ul>
+                    <li><a href="pages/katalog/Katalog_team.html">Tim</a></li>
+                    <li><a href="#">Pembalap</a></li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Bantuan</h4>
+                <ul>
+                    <li><a href="pages/info/StatusPesanan.html">Status Pesanan</a></li>
+                    <li><a href="pages/info/pengiriman.html">Pengiriman</a></li>
+                    <li><a href="#">Hubungi Kami</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Tentang Kami</h4>
+                <ul>
+                    <li><a href="pages/info/CeritaKami.html">Cerita Kami</a></li>
+                    <li><a href="#">Karir</a></li>
+                    <li><a href="#">Mitra Resmi</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Ikuti Kami</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">X (Twitter)</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 F1 Overtake. Didesain oleh Kelompok 7.</p>
+        </div>
+    </footer>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content cart-content">
+            <span class="close-btn" onclick="closeCartModal()">&times;</span>
+            <h2 class="modal-title">Keranjang Belanja</h2>
+    
+            <div id="cart-items-container">
+                <div class="cart-item">
+                    <img src="images/products/Kaus-Polo-Scuderia-Ferrari-2025-Team-Pria.jpg" alt="Polo Ferrari" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <h4>Polo Ferrari 2025</h4>
+                        <p>Jumlah: 1 | Ukuran: L</p>
+                    </div>
+                    <div class="item-price-and-remove">
+                        <span class="item-price">Rp 1.450.000</span>
+                        <button class="remove-item-btn">Hapus</button>
+                    </div>
+                </div>
+                <div class="cart-item">
+                    <img src="images/products/topimax.jpg" alt="Topi Max" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <h4>Topi Max Verstappen</h4>
+                        <p>Jumlah: 1 | Warna: Biru</p>
+                    </div>
+                    <div class="item-price-and-remove">
+                        <span class="item-price">Rp 990.000</span>
+                        <button class="remove-item-btn">Hapus</button>
+                    </div>
+                </div>
+                </div>
+    
+            <div class="cart-summary">
+                <span>Total:</span>
+                <span class="item-price">Rp 2.440.000</span>
+            </div>
+    
+            <a href="#" class="btn btn-primary login-submit-btn checkout-btn">Lanjutkan ke Pembayaran</a>
+        </div>
+    </div>
+    
+    <div id="search-modal" class="modal">
+        <div class="modal-content search-content">
+            <span class="close-btn" onclick="closeSearchModal()">&times;</span>
+            <h2 class="modal-title">Cari Produk F1</h2>
+    
+            <form id="search-form" class="search-input-group">
+                <input type="text" id="search-input" placeholder="Cari Tim, Pembalap, atau Produk..." required>
+                <button type="submit" class="search-submit-btn btn-primary">Cari</button>
+            </form>
+    
+            <div id="search-results-container">
+                <div class="search-tip">Masukkan kata kunci untuk memulai pencarian.</div>
+                </div>
+        </div>
+    </div>
+    
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+    
+            <div id="login-content">
+                <h2 class="modal-title">MASUK</h2>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="username">Username/Email</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary login-submit-btn">Masuk</button>
+                </form>
+                <div class="modal-footer text-center">
+                    <p>Belum punya akun? <a href="#" id="switch-to-register-link">Daftar Sekarang</a></p>
+                </div>
+            </div>
+    
+            <div id="register-content" style="display: none;">
+                <h2 class="modal-title">DAFTAR AKUN</h2>
+                <form id="register-form">
+                    <div class="input-group">
+                        <label for="reg-name">Nama Lengkap</label>
+                        <input type="text" id="reg-name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary login-submit-btn">Daftar</button>
+                </form>
+                <div class="modal-footer text-center">
+                    <p>Sudah punya akun? <a href="#" id="switch-to-login-link">Masuk</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="js/api.js"></script>
+    <script src="js/dropdown_driver.js"></script>
+    <script src="js/dropdown_tim.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/search.js"></script>
+</body>
+
+</html>
