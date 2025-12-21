@@ -605,5 +605,53 @@ public class OrderRepository {
             throw new DatabaseException("Error finding approver name for user: " + userId, exception);
         }
     }
+
+    /**
+     * Saves a new order to the database.
+     *
+     * @param order the order to save
+     * @return the saved order with generated ID
+     * @throws DatabaseException if a database error occurs
+     */
+    public Order save(Order order) {
+        String sql = "INSERT INTO orders (user_id, order_number, status, total_amount, " +
+                     "shipping_address, shipping_phone, notes, created_at, updated_at) " +
+                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection connection = databaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            statement.setLong(1, order.getUserId());
+            statement.setString(2, order.getOrderNumber());
+            statement.setString(3, order.getStatus().getDatabaseValue());
+            statement.setBigDecimal(4, order.getTotalAmount());
+            statement.setString(5, order.getShippingAddress());
+            statement.setString(6, order.getShippingPhone());
+            statement.setString(7, order.getNotes());
+            statement.setTimestamp(8, Timestamp.valueOf(order.getCreatedAt()));
+            statement.setTimestamp(9, Timestamp.valueOf(order.getUpdatedAt()));
+
+            statement.executeUpdate();
+
+            ResultSet generatedKeys = statement.getGeneratedKeys();
+            if (generatedKeys.next()) {
+                order.setId(generatedKeys.getLong(1));
+            }
+
+            return order;
+        } catch (SQLException exception) {
+            throw new DatabaseException("Error saving order", exception);
+        }
+    }
+
+    /**
+     * Finds all orders for a specific user.
+     *
+     * @param userId the user ID
+     * @return a list of orders belonging to the user
+     * @throws DatabaseException if a database error occurs
+     */
+    public List<Order> findByUserId(Long userId) {
+        return findAll(0, 1000, null, userId, null);
+    }
 }
 
