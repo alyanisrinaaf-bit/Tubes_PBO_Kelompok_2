@@ -3,16 +3,21 @@ package com.f1merchandise;
 import com.f1merchandise.config.ConfigLoader;
 import com.f1merchandise.controller.AuthHandler;
 import com.f1merchandise.controller.CategoryHandler;
+import com.f1merchandise.controller.CustomerAuthHandler;
+import com.f1merchandise.controller.CustomerCartHandler;
+import com.f1merchandise.controller.CustomerOrderHandler;
 import com.f1merchandise.controller.DashboardHandler;
 import com.f1merchandise.controller.OrderHandler;
 import com.f1merchandise.controller.PaymentHandler;
 import com.f1merchandise.controller.ProductHandler;
+import com.f1merchandise.controller.PublicProductHandler;
 import com.f1merchandise.controller.ReportHandler;
 import com.f1merchandise.controller.StaticFileHandler;
 import com.f1merchandise.controller.TeamHandler;
 import com.f1merchandise.controller.UploadHandler;
 import com.f1merchandise.controller.UserHandler;
 import com.f1merchandise.repository.ApiTokenRepository;
+import com.f1merchandise.repository.CartItemRepository;
 import com.f1merchandise.repository.CategoryRepository;
 import com.f1merchandise.repository.OrderItemRepository;
 import com.f1merchandise.repository.OrderRepository;
@@ -21,21 +26,30 @@ import com.f1merchandise.repository.ProductRepository;
 import com.f1merchandise.repository.TeamRepository;
 import com.f1merchandise.repository.UserRepository;
 import com.f1merchandise.security.AuthFilter;
+import com.f1merchandise.security.CustomerAuthFilter;
 import com.f1merchandise.service.AuthService;
+import com.f1merchandise.service.CartService;
 import com.f1merchandise.service.CategoryService;
+import com.f1merchandise.service.CustomerAuthService;
+import com.f1merchandise.service.CustomerOrderService;
 import com.f1merchandise.service.DashboardService;
 import com.f1merchandise.service.OrderService;
 import com.f1merchandise.service.PaymentService;
 import com.f1merchandise.service.ProductService;
+import com.f1merchandise.service.PublicProductService;
 import com.f1merchandise.service.ReportService;
 import com.f1merchandise.service.TeamService;
 import com.f1merchandise.service.UserService;
 import com.f1merchandise.service.impl.AuthServiceImpl;
+import com.f1merchandise.service.impl.CartServiceImpl;
 import com.f1merchandise.service.impl.CategoryServiceImpl;
+import com.f1merchandise.service.impl.CustomerAuthServiceImpl;
+import com.f1merchandise.service.impl.CustomerOrderServiceImpl;
 import com.f1merchandise.service.impl.DashboardServiceImpl;
 import com.f1merchandise.service.impl.OrderServiceImpl;
 import com.f1merchandise.service.impl.PaymentServiceImpl;
 import com.f1merchandise.service.impl.ProductServiceImpl;
+import com.f1merchandise.service.impl.PublicProductServiceImpl;
 import com.f1merchandise.service.impl.ReportServiceImpl;
 import com.f1merchandise.service.impl.TeamServiceImpl;
 import com.f1merchandise.service.impl.UserServiceImpl;
@@ -100,6 +114,7 @@ public class Application {
         OrderRepository orderRepository = new OrderRepository(databaseConnection);
         OrderItemRepository orderItemRepository = new OrderItemRepository(databaseConnection);
         PaymentRepository paymentRepository = new PaymentRepository(databaseConnection);
+        CartItemRepository cartItemRepository = new CartItemRepository(databaseConnection);
 
         // Initialize services
         System.out.println("Initializing services...");
@@ -114,6 +129,13 @@ public class Application {
         ReportService reportService = new ReportServiceImpl(orderRepository, orderItemRepository);
         OrderService orderService = new OrderServiceImpl(orderRepository, orderItemRepository);
         PaymentService paymentService = new PaymentServiceImpl(paymentRepository);
+        CustomerAuthService customerAuthService = new CustomerAuthServiceImpl(userRepository, apiTokenRepository);
+        CartService cartService = new CartServiceImpl(cartItemRepository, productRepository);
+        PublicProductService publicProductService = new PublicProductServiceImpl(
+                productRepository, teamRepository, categoryRepository);
+        CustomerOrderService customerOrderService = new CustomerOrderServiceImpl(
+                orderRepository, orderItemRepository, cartItemRepository,
+                productRepository, paymentRepository);
 
         // Initialize handlers
         System.out.println("Initializing handlers...");
@@ -126,9 +148,14 @@ public class Application {
         ReportHandler reportHandler = new ReportHandler(reportService);
         OrderHandler orderHandler = new OrderHandler(orderService);
         PaymentHandler paymentHandler = new PaymentHandler(paymentService);
+        CustomerAuthHandler customerAuthHandler = new CustomerAuthHandler(customerAuthService);
+        CustomerCartHandler customerCartHandler = new CustomerCartHandler(cartService);
+        PublicProductHandler publicProductHandler = new PublicProductHandler(publicProductService);
+        CustomerOrderHandler customerOrderHandler = new CustomerOrderHandler(customerOrderService);
 
         // Initialize filters
         AuthFilter authFilter = new AuthFilter(apiTokenRepository, userRepository);
+        CustomerAuthFilter customerAuthFilter = new CustomerAuthFilter(apiTokenRepository, userRepository);
 
         // Create HTTP server
         System.out.println("Creating HTTP server on port " + port + "...");
@@ -161,6 +188,14 @@ public class Application {
         // Register payment management endpoints
         registerPaymentEndpoints(server, paymentHandler, authFilter);
         registerUploadEndpoints(server, authFilter);
+
+        // Register customer endpoints
+        registerCustomerAuthEndpoints(server, customerAuthHandler, customerAuthFilter);
+        registerCustomerCartEndpoints(server, customerCartHandler, customerAuthFilter);
+        registerCustomerOrderEndpoints(server, customerOrderHandler, customerAuthFilter);
+
+        // Register public endpoints (no authentication required)
+        registerPublicProductEndpoints(server, publicProductHandler);
 
         // Register static file handler for frontend
         // IMPORTANT: Register after API endpoints because HttpServer uses longest-match
@@ -236,6 +271,31 @@ public class Application {
         System.out.println("  GET   /api/admin/payments/{id}        - Get payment details (auth required)");
         System.out.println("  PATCH /api/admin/payments/{id}/verify - Verify pending payment (auth required)");
         System.out.println("  PATCH /api/admin/payments/{id}/reject - Reject payment (auth required)");
+        System.out.println();
+        System.out.println("Customer Authentication:");
+        System.out.println("  POST /api/customer/auth/register - Register (no auth)");
+        System.out.println("  POST /api/customer/auth/login    - Login (no auth)");
+        System.out.println("  POST /api/customer/auth/logout   - Logout (customer auth required)");
+        System.out.println("  GET  /api/customer/auth/me       - Get current user (customer auth required)");
+        System.out.println();
+        System.out.println("Customer Cart:");
+        System.out.println("  GET    /api/customer/cart            - Get cart (customer auth required)");
+        System.out.println("  POST   /api/customer/cart/items      - Add item to cart (customer auth required)");
+        System.out.println("  PUT    /api/customer/cart/items/{id} - Update cart item (customer auth required)");
+        System.out.println("  DELETE /api/customer/cart/items/{id} - Remove cart item (customer auth required)");
+        System.out.println("  DELETE /api/customer/cart            - Clear cart (customer auth required)");
+        System.out.println();
+        System.out.println("Customer Orders:");
+        System.out.println("  POST /api/customer/checkout          - Create order from cart (customer auth required)");
+        System.out.println("  GET  /api/customer/orders            - List orders (customer auth required)");
+        System.out.println("  GET  /api/customer/orders/{id}       - Get order details (customer auth required)");
+        System.out.println("  GET  /api/customer/orders/{id}/payment - Get payment details (customer auth required)");
+        System.out.println();
+        System.out.println("Public Endpoints (no auth):");
+        System.out.println("  GET  /api/products       - List products with filters");
+        System.out.println("  GET  /api/products/{id}  - Get product by ID");
+        System.out.println("  GET  /api/teams          - List active teams");
+        System.out.println("  GET  /api/categories     - List active categories");
         System.out.println();
         System.out.println("Press Ctrl+C to stop the server.");
     }
@@ -417,4 +477,85 @@ public class Application {
 
         System.out.println("Static file endpoints registered (serving frontend/)");
     }
+
+    /**
+     * Registers customer authentication endpoints with the HTTP server.
+     *
+     * @param server              the HTTP server
+     * @param customerAuthHandler the customer authentication handler
+     * @param customerAuthFilter  the customer authentication filter
+     */
+    private void registerCustomerAuthEndpoints(HttpServer server, CustomerAuthHandler customerAuthHandler,
+                                               CustomerAuthFilter customerAuthFilter) {
+        // Register endpoint - NO authentication required
+        server.createContext("/api/customer/auth/register", customerAuthHandler);
+
+        // Login endpoint - NO authentication required
+        server.createContext("/api/customer/auth/login", customerAuthHandler);
+
+        // Logout endpoint - authentication required
+        HttpContext logoutContext = server.createContext("/api/customer/auth/logout", customerAuthHandler);
+        logoutContext.getFilters().add(customerAuthFilter);
+
+        // Get current user endpoint - authentication required
+        HttpContext meContext = server.createContext("/api/customer/auth/me", customerAuthHandler);
+        meContext.getFilters().add(customerAuthFilter);
+
+        System.out.println("Customer auth endpoints registered");
+    }
+
+    /**
+     * Registers customer cart endpoints with the HTTP server.
+     *
+     * @param server             the HTTP server
+     * @param customerCartHandler the customer cart handler
+     * @param customerAuthFilter the customer authentication filter
+     */
+    private void registerCustomerCartEndpoints(HttpServer server, CustomerCartHandler customerCartHandler,
+                                               CustomerAuthFilter customerAuthFilter) {
+        // All cart endpoints require customer authentication
+        HttpContext cartContext = server.createContext("/api/customer/cart", customerCartHandler);
+        cartContext.getFilters().add(customerAuthFilter);
+
+        HttpContext cartItemsContext = server.createContext("/api/customer/cart/items", customerCartHandler);
+        cartItemsContext.getFilters().add(customerAuthFilter);
+
+        System.out.println("Customer cart endpoints registered");
+    }
+
+    /**
+     * Registers customer order endpoints with the HTTP server.
+     *
+     * @param server              the HTTP server
+     * @param customerOrderHandler the customer order handler
+     * @param customerAuthFilter  the customer authentication filter
+     */
+    private void registerCustomerOrderEndpoints(HttpServer server, CustomerOrderHandler customerOrderHandler,
+                                                CustomerAuthFilter customerAuthFilter) {
+        // All order endpoints require customer authentication
+        HttpContext ordersContext = server.createContext("/api/customer/orders", customerOrderHandler);
+        ordersContext.getFilters().add(customerAuthFilter);
+
+        HttpContext checkoutContext = server.createContext("/api/customer/checkout", customerOrderHandler);
+        checkoutContext.getFilters().add(customerAuthFilter);
+
+        System.out.println("Customer order endpoints registered");
+    }
+
+    /**
+     * Registers public product browsing endpoints with the HTTP server.
+     * These endpoints do not require authentication.
+     *
+     * @param server               the HTTP server
+     * @param publicProductHandler the public product handler
+     */
+    private void registerPublicProductEndpoints(HttpServer server, PublicProductHandler publicProductHandler) {
+        // All public product endpoints - NO authentication required
+        server.createContext("/api/products", publicProductHandler);
+        server.createContext("/api/teams", publicProductHandler);
+        server.createContext("/api/categories", publicProductHandler);
+
+        System.out.println("Public product endpoints registered");
+    }
 }
+
