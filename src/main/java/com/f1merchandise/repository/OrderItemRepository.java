@@ -208,5 +208,84 @@ public class OrderItemRepository {
 
         return item;
     }
+
+    /**
+     * Saves a new order item to the database.
+     *
+     * @param orderItem the order item to save
+     * @return the saved order item with generated ID
+     * @throws DatabaseException if a database error occurs
+     */
+    public OrderItem save(OrderItem orderItem) {
+        String sql = "INSERT INTO order_items (order_id, product_id, product_name, " +
+                     "product_price, quantity, subtotal, created_at) " +
+                     "VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection connection = databaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            statement.setLong(1, orderItem.getOrderId());
+            statement.setLong(2, orderItem.getProductId());
+            statement.setString(3, orderItem.getProductName() != null ? 
+                    orderItem.getProductName() : getProductName(orderItem.getProductId()));
+            statement.setBigDecimal(4, orderItem.getPrice());
+            statement.setInt(5, orderItem.getQuantity());
+            statement.setBigDecimal(6, orderItem.getSubtotal());
+            statement.setTimestamp(7, Timestamp.valueOf(orderItem.getCreatedAt()));
+
+            statement.executeUpdate();
+
+            ResultSet generatedKeys = statement.getGeneratedKeys();
+            if (generatedKeys.next()) {
+                orderItem.setId(generatedKeys.getLong(1));
+            }
+
+            return orderItem;
+        } catch (SQLException exception) {
+            throw new DatabaseException("Error saving order item", exception);
+        }
+    }
+
+    /**
+     * Gets the product name by product ID.
+     *
+     * @param productId the product ID
+     * @return the product name
+     */
+    private String getProductName(Long productId) {
+        String sql = "SELECT name FROM products WHERE id = ?";
+        try (Connection connection = databaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setLong(1, productId);
+            ResultSet resultSet = statement.executeQuery();
+            if (resultSet.next()) {
+                return resultSet.getString("name");
+            }
+            return "Unknown Product";
+        } catch (SQLException exception) {
+            return "Unknown Product";
+        }
+    }
+
+    /**
+     * Counts the number of order items for a given order ID.
+     *
+     * @param orderId the order ID
+     * @return the count of items in the order
+     * @throws DatabaseException if a database error occurs
+     */
+    public int countByOrderId(Long orderId) {
+        String sql = "SELECT COUNT(*) FROM order_items WHERE order_id = ?";
+        try (Connection connection = databaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setLong(1, orderId);
+            ResultSet resultSet = statement.executeQuery();
+            if (resultSet.next()) {
+                return resultSet.getInt(1);
+            }
+            return 0;
+        } catch (SQLException exception) {
+            throw new DatabaseException("Error counting order items: " + orderId, exception);
+        }
+    }
 }
 
